@@ -1,28 +1,23 @@
 import axios from 'axios'
 import React from 'react'
-import { useEffect,useState } from 'react'
+import { useEffect, useState } from 'react'
 import './HomePage.css'
 import Header from '../components/Header.jsx'
-// import './header.css'
+ 
 import "../components/header.css";
-// import { products } from '../../../starting-code/data/products.js';
-// import { data } from 'react-router';
-function HomePage() {
-  const [products,setProducts] = useState([]);
-  const [cart,setCart]= useState([])
+ function HomePage({ cart }) {
+  const [products, setProducts] = useState([]);
+
   useEffect(() => {
     axios.get('/api/products')
       .then((response) => {
         setProducts(response.data)
       })
-      axios.get('/api/cart-items')
-      .then((response)=>{
-      setCart(response.data)
-      })
-  },[])
+  }, [])
+
   return (
     <>
-      <Header cart={cart}/>
+      <Header cart={cart} />
       <div className="home-page">
         <div className="products-grid">
           {products.map((product) => {
@@ -35,7 +30,7 @@ function HomePage() {
                   </div>
 
                   <div className="product-name limit-text-to-2-lines">
-                    {/* Black and Gray Athletic Cotton Socks - 6 Pairs */}
+                   
                     {product.name}
                   </div>
 

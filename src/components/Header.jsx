@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 function Header({cart}) {
   let totalQuantity = 0;
   cart.forEach((cartItem)=>{
-    totalQuantity += cartItem.totalQuantity;
+    totalQuantity += cartItem.quantity;
   })
   return (
     <>
