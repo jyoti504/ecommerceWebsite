@@ -7,12 +7,16 @@ import './checkoutPage.css'
 import './checkout-header.css'
 function CheckoutPage({ cart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
-
+  const [paymentSummery, setPaymentSummery] = useState(null)
   useEffect(() => {
     axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
       .then((response) => {
         setDeliveryOptions(response.data)
         console.log(response.data)
+      })
+    axios.get('/api/payment-summary')
+      .then((response) => {
+        setPaymentSummery(response.data)
       })
   }, [])
 
@@ -104,43 +108,6 @@ function CheckoutPage({ cart }) {
                           </div>
                         )
                       })}
-
-                      {/* <div className="delivery-option">
-                        <input type="radio" className="delivery-option-input"
-                          name="delivery-option-2" />
-                        <div>
-                          <div className="delivery-option-date">
-                            Tuesday, June 21
-                          </div>
-                          <div className="delivery-option-price">
-                            FREE Shipping
-                          </div>
-                        </div>
-                      </div>
-                      <div className="delivery-option">
-                        <input type="radio" className="delivery-option-input"
-                          name="delivery-option-2" />
-                        <div>
-                          <div className="delivery-option-date">
-                            Wednesday, June 15
-                          </div>
-                          <div className="delivery-option-price">
-                            $4.99 - Shipping
-                          </div>
-                        </div>
-                      </div>
-                      <div className="delivery-option">
-                        <input type="radio" className="delivery-option-input"
-                          name="delivery-option-2" />
-                        <div>
-                          <div className="delivery-option-date">
-                            Monday, June 13
-                          </div>
-                          <div className="delivery-option-price">
-                            $9.99 - Shipping
-                          </div>
-                        </div>
-                      </div> */}
                     </div>
                   </div>
                 </div>
@@ -152,35 +119,66 @@ function CheckoutPage({ cart }) {
             <div className="payment-summary-title">
               Payment Summary
             </div>
+            {paymentSummery && (<>
 
-            <div className="payment-summary-row">
-              <div>Items (3):</div>
-              <div className="payment-summary-money">$42.75</div>
+              <div className="payment-summary-row">
+                <div>Items {paymentSummery.totalItems}</div>
+                <div className="payment-summary-money">{formatMoney(paymentSummery.productCostCents)}</div>
+              </div>
+
+              <div className="payment-summary-row">
+                <div>Shipping &amp; handling:</div>
+                <div className="payment-summary-money">{formatMoney(paymentSummery.shippingCostCents)}</div>
+              </div>
+
+              <div className="payment-summary-row subtotal-row">
+                <div>Total before tax:</div>
+                <div className="payment-summary-money">{formatMoney((paymentSummery.totalCostBeforeTaxCents))}</div>
+              </div>
+
+              <div className="payment-summary-row">
+                <div>Estimated tax (10%):</div>
+                <div className="payment-summary-money">{formatMoney(paymentSummery.taxCents)}</div>
+              </div>
+
+              <div className="payment-summary-row total-row">
+                <div>Order total:</div>
+                <div className="payment-summary-money">{formatMoney(paymentSummery.totalCostCents)}</div>
+              </div>
+
+              <button className="place-order-button button-primary">
+                Place your order
+              </button>
+            </>
+            )}
+            {/* <div className="payment-summary-row">
+              <div>Items {paymentSummery.totalItems}</div>
+              <div className="payment-summary-money">{formatMoney(paymentSummery.productCostCents)}</div>
             </div>
 
             <div className="payment-summary-row">
               <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">$4.99</div>
+              <div className="payment-summary-money">{formatMoney(paymentSummery.shippingCostCents)}</div>
             </div>
 
             <div className="payment-summary-row subtotal-row">
               <div>Total before tax:</div>
-              <div className="payment-summary-money">$47.74</div>
+              <div className="payment-summary-money">{formatMoney((paymentSummery.totalCostBeforeTaxCents))}</div>
             </div>
 
             <div className="payment-summary-row">
               <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">$4.77</div>
+              <div className="payment-summary-money">{formatMoney(paymentSummery.taxCents)}</div>
             </div>
 
             <div className="payment-summary-row total-row">
               <div>Order total:</div>
-              <div className="payment-summary-money">$52.51</div>
+              <div className="payment-summary-money">{formatMoney(paymentSummery.totalCostCents)}</div>
             </div>
 
             <button className="place-order-button button-primary">
               Place your order
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
