@@ -1,5 +1,6 @@
 import axios from 'axios'
 import React from 'react'
+import {formatMoney} from '../utils/money'
 import { useEffect, useState } from 'react'
 import './HomePage.css'
 import Header from '../components/Header.jsx'
@@ -22,15 +23,14 @@ import "../components/header.css";
         <div className="products-grid">
           {products.map((product) => {
             return (
-              <>
-                <div key={product.id} className="product-container">
+              <div key={product.id}>
+                <div className="product-container">
                   <div className="product-image-container">
                     <img className="product-image"
                       src={product.image} />
                   </div>
 
-                  <div className="product-name limit-text-to-2-lines">
-                   
+                  <div className="product-name limit-text-to-2-lines">                   
                     {product.name}
                   </div>
 
@@ -43,7 +43,7 @@ import "../components/header.css";
                   </div>
 
                   <div className="product-price">
-                    ${product.priceCents / 100}
+                     {formatMoney(product.priceCents)}
                   </div>
 
                   <div className="product-quantity-container">
@@ -72,7 +72,7 @@ import "../components/header.css";
                     Add to Cart
                   </button>
                 </div>
-              </>
+              </div>
             )
           })}
 
