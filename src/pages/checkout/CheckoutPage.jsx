@@ -7,18 +7,27 @@ import './checkoutPage.css'
 import './checkout-header.css'
 import OrderSummary from './OrderSummary'
 import PaymentSummary from './PaymentSummary'
-function CheckoutPage({ cart }) {
+function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummery, setPaymentSummery] = useState(null)
-  useEffect(() => {
+   useEffect(() => {
     const fetchCheckoutData = async () => {
-      const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-      setDeliveryOptions(response.data);
+      try {
+        
+        const deliveryResponse = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+        setDeliveryOptions(deliveryResponse.data);
 
-      // response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-    }
-      fetchCheckoutData()
-  },[])
+       
+        const paymentResponse = await axios.get('/api/payment-summary');
+        setPaymentSummery(paymentResponse.data);
+      } catch (error) {
+        console.error("Error fetching checkout data:", error);
+      }
+    };
+
+    fetchCheckoutData();
+  }, [cart]); 
+ 
 
 return (
   <>
@@ -47,7 +56,7 @@ return (
       <div className="page-title">Review your order</div>
 
       <div className="checkout-grid">
-        <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
+        <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
 
         <PaymentSummary paymentSummery={paymentSummery} />
       </div>

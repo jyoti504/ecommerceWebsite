@@ -1,7 +1,10 @@
 import React from 'react'
+
 import { formatMoney } from '../../utils/money';
 import dayjs from 'dayjs';
-function DeliveryOptions({deliveryOptions,cartItem}) {
+import axios from 'axios';
+
+function DeliveryOptions({ deliveryOptions, cartItem, loadCart }) {
   return (
     <div className="delivery-options">
       <div className="delivery-options-title">
@@ -12,11 +15,22 @@ function DeliveryOptions({deliveryOptions,cartItem}) {
         if (deliveryOption.priceCents > 4) {
           priceString = `${formatMoney(deliveryOption.priceCents)} - Shipping`
         }
+
+        const updateDeliveryOption = async () => {
+          await axios.put(`/api/cart-items/${cartItem.productId}`, {
+            deliveryOptionId: deliveryOption.id
+          });
+          await loadCart()
+        }
         return (
           <div key={deliveryOption.id}
             checked={deliveryOption.id === cartItem.deliveryOptionId}
-            className="delivery-option">
-            <input type="radio" className="delivery-option-input"
+            className="delivery-option"
+            onClick={updateDeliveryOption}
+          >
+            <input type="radio"
+              onChange={() => { }}
+              className="delivery-option-input"
               name={`delivery-option-${cartItem.productId}`} />
             <div>
               <div className="delivery-option-date">
