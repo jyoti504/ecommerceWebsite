@@ -17,7 +17,6 @@ function CheckoutPage({ cart, loadCart }) {
         const deliveryResponse = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
         setDeliveryOptions(deliveryResponse.data);
 
-       
         const paymentResponse = await axios.get('/api/payment-summary');
         setPaymentSummery(paymentResponse.data);
       } catch (error) {
@@ -58,7 +57,7 @@ return (
       <div className="checkout-grid">
         <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
 
-        <PaymentSummary paymentSummery={paymentSummery} />
+        <PaymentSummary paymentSummery={paymentSummery} loadCart={loadCart}/>
       </div>
     </div>
   </>
